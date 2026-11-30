@@ -18,7 +18,7 @@ hero:
 # Newsletter: fill in ONE of the two options after creating an account with a provider.
 # See the README ("Newsletter setup") for exact values per provider.
 subscribe:
-  form_action: "https://the-production-stack.kit.com/a7c2dacebf"          # Option A: paste your Kit form URL here (see README), e.g. https://app.kit.com/forms/1234567/subscriptions
+  form_action: "https://app.kit.com/forms/10262972/subscriptions"          # Option A: paste your Kit form URL here (see README), e.g. https://app.kit.com/forms/1234567/subscriptions
   email_field: "email_address"   # Kit uses email_address (Buttondown uses email)
   hidden_fields: {}        # extra hidden inputs, e.g. { embed: "1" }
   embed_url: ""            # Option B: a hosted form URL shown in an iframe (Substack, beehiiv, ...)
