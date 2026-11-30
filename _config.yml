@@ -1,0 +1,50 @@
+# ---- Site settings: edit these first ----
+title: Signal & Source
+description: Notes on software, systems, and the details that make them work.
+url: "https://theproductionstack.github.io"   # your GitHub Pages address
+baseurl: ""                              # "" for USERNAME.github.io, or "/repo-name" for a project site
+lang: en
+
+# Default author: must match a key in _data/authors.yml
+default_author: Armstrong Asenavi
+
+# Site-wide links shown in the footer (author profiles live in _data/authors.yml)
+social:
+  github: https://github.com/ArmstrongA
+  twitter: https://x.com/ProductionStack      # optional, remove if unused
+  linkedin: your-handle     # optional, remove if unused
+
+# Optional comments via giscus (https://giscus.app). Leave repo empty to disable.
+giscus:
+  repo: ""
+  repo_id: ""
+  category: "Announcements"
+  category_id: ""
+
+# ---- Build settings ----
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+permalink: /:year/:month/:title/
+paginate: 6
+paginate_path: "/page/:num/"
+
+collections:
+  authors:
+    output: true
+    permalink: /authors/:name/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: authors }
+    values: { layout: author }
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-paginate
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

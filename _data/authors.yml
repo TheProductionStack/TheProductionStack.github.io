@@ -1,0 +1,11 @@
+# One entry per author. The key (your-name) is what posts reference with `author: your-name`.
+your-name:
+  name: Your Name
+  role: Software engineer
+  bio: I write about the things I build and break, with working examples and honest lessons.
+  email: you@example.com
+  avatar: /assets/images/avatar.svg     # path to a square image (PNG, JPG, or SVG)
+  github: your-username
+  twitter: your-handle
+  linkedin: your-handle
+  website: https://example.com

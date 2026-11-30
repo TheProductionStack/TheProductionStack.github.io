@@ -1,0 +1,11 @@
+{% assign aid = include.post.author | default: site.default_author %}
+{% assign a = site.data.authors[aid] %}
+<li class="entry">
+  <time class="entry-date" datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%-d %b" }}<br>{{ include.post.date | date: "%Y" }}</time>
+  <div>
+    <h2><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h2>
+    <p>{{ include.post.description | default: include.post.excerpt | strip_html | strip | truncate: 190 }}</p>
+    <p class="by">by <a href="{{ '/authors/' | append: aid | append: '/' | relative_url }}">{{ a.name | default: aid }}</a> &middot; {{ include.post.content | number_of_words | divided_by: 200 | plus: 1 }} min read</p>
+    <p class="tags">{% for tag in include.post.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}</p>
+  </div>
+</li>

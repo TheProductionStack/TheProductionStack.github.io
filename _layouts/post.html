@@ -1,0 +1,50 @@
+---
+layout: default
+---
+{% assign aid = page.author | default: site.default_author %}
+{% assign a = site.data.authors[aid] %}
+{% assign author_url = '/authors/' | append: aid | append: '/' | relative_url %}
+{% assign avatar = a.avatar | default: '/assets/images/avatar.svg' | relative_url %}
+<article class="post h-entry">
+  <header class="post-head">
+    <h1 class="p-name">{{ page.title }}</h1>
+    {% if page.description %}<p class="dek">{{ page.description }}</p>{% endif %}
+    <div class="byline">
+      <img src="{{ avatar }}" alt="" width="32" height="32">
+      <a class="p-author" href="{{ author_url }}">{{ a.name | default: aid }}</a>
+      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+      <span>{{ content | number_of_words | divided_by: 200 | plus: 1 }} min read</span>
+    </div>
+    {% if page.tags.size > 0 %}
+    <p class="tags">{% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}</p>
+    {% endif %}
+  </header>
+
+  {% if page.image %}
+    {% assign cover = page.image %}
+    {% unless cover contains '://' %}{% assign cover = cover | relative_url %}{% endunless %}
+    <img class="cover" src="{{ cover }}" alt="{{ page.image_alt | default: page.title }}">
+  {% endif %}
+
+  <div class="post-grid">
+    <div class="prose e-content">{{ content }}</div>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><ol id="toc-list"></ol></nav>
+  </div>
+
+  <aside class="bio" aria-label="About the author">
+    <img src="{{ avatar }}" alt="Photo of {{ a.name }}" width="64" height="64">
+    <div>
+      <p class="label">Written by</p>
+      <h2><a href="{{ author_url }}">{{ a.name | default: aid }}</a></h2>
+      <p>{{ a.bio }}</p>
+      <p class="more">View all articles &rarr;</p>
+    </div>
+  </aside>
+
+  <nav class="pager" aria-label="More posts">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>Older</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>Newer</span>{{ page.next.title }}</a>{% endif %}
+  </nav>
+
+  {% include comments.html %}
+</article>
