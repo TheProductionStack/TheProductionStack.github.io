@@ -1,6 +1,6 @@
 # ---- Site settings: edit these first ----
 title: The Production Stack
-description: Engineering notes on the systems behind real products: infrastructure, databases, deployment, and the lessons from running them.
+description: "Engineering notes on the systems behind real products: infrastructure, databases, deployment, and the lessons from running them."
 url: "https://theproductionstack.github.io"
 baseurl: ""
 lang: en
