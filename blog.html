@@ -1,0 +1,22 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+description: Practical engineering articles on infrastructure, databases, deployment, and running software in production.
+---
+{% assign all_tags = site.tags | sort %}
+<section class="wrap page-head">
+  <p class="eyebrow">// the blog</p>
+  <h1>The {{ site.title }} Blog</h1>
+  <p class="sub">{{ site.description }}</p>
+</section>
+
+<section class="wrap section tight">
+  <div class="chips" role="group" aria-label="Filter articles by topic">
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All <small>{{ site.posts.size }}</small></button>
+    {% for tag in all_tags %}<button type="button" class="chip" data-filter="{{ tag[0] | slugify }}" aria-pressed="false">{{ tag[0] }} <small>{{ tag[1].size }}</small></button>{% endfor %}
+  </div>
+  <p id="result-count" class="meta" aria-live="polite"></p>
+  <div class="grid" id="post-grid">{% for post in site.posts %}{% include card.html post=post %}{% endfor %}</div>
+  <p class="more-wrap"><button type="button" id="load-more" class="btn btn-ghost" hidden>Load more articles</button></p>
+</section>

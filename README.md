@@ -1,43 +1,50 @@
-# Signal & Source: a Jekyll blog for GitHub Pages
+# The Production Stack: a Jekyll blog for GitHub Pages
 
-A fast, dependency-free blog with search, dark mode, tags, archive, RSS, SEO tags, syntax highlighting, and optional comments.
+A multi-page technical blog with a landing page, blog index with topic filters, about page, newsletter page, author pages, search, light/dark themes, syntax highlighting with copy buttons, table of contents, RSS, and SEO tags.
 
-## Deploy in five steps
+## Pages
 
-1. Create a GitHub repo. For a personal site name it `YOUR-USERNAME.github.io`; any other name makes a project site.
-2. Upload everything in this folder to the repo's `main` branch.
-3. Open `_config.yml` and set `title`, `description`, `author`, `social`, and `url`.
-   For a project site (repo not named `USERNAME.github.io`) also set `baseurl: "/repo-name"`.
-4. In the repo go to **Settings → Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`, then save.
-5. Wait a minute, then visit `https://YOUR-USERNAME.github.io`.
+| Page | File |
+| --- | --- |
+| Home (landing) | `index.html` |
+| Blog (filterable grid) | `blog.html` |
+| About | `about.html` |
+| Subscribe | `subscribe.html` |
+| Archive and Topics | `archive.html`, `tags.html` |
+| Author pages | `_authors/<id>.md` |
 
-## Write a post
+## Deploy
 
-Add `_posts/YYYY-MM-DD-title.md` with this front matter:
+1. Push this folder's contents to your repo's `main` branch.
+2. Set `url` and `baseurl` in `_config.yml`.
+3. In the repo go to **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`.
+
+## Newsletter setup
+
+The Subscribe page and the signup band shown above the footer on every page read the `subscribe` block in `_config.yml`. Until you fill it in, visitors see an RSS button instead of a form.
+
+**Option A: HTML form (best look, fully styled by this theme).** Create an account with a provider, find its "embed" or "form" settings, and copy the form's action URL into `form_action`. Set `email_field` to the input name the provider expects and add any required hidden fields. For example, Buttondown's embed form looks like this (check it against the code your own dashboard shows):
 
 ```yaml
----
-title: My post
-description: One sentence summary.
-tags: [topic]
----
+subscribe:
+  form_action: "https://buttondown.com/api/emails/embed-subscribe/YOUR-USERNAME"
+  email_field: "email"
+  hidden_fields: { embed: "1" }
 ```
 
-## Preview locally (optional)
+**Option B: hosted form in an iframe.** If the provider only gives you an embeddable page (Substack, beehiiv, and others do), put its URL in `embed_url` and leave `form_action` empty.
 
-```bash
-bundle install
-bundle exec jekyll serve --livereload
-```
+Always confirm the provider's current free-plan limits on its pricing page before committing, as several providers changed them in 2026.
 
-## Customize
+## Customizing
 
 | What | Where |
 | --- | --- |
-| Colors, fonts, spacing | `assets/css/style.css` (variables at the top) |
-| Navigation and footer | `_layouts/default.html` |
-| Comments | Fill in `giscus` in `_config.yml` after setting up [giscus](https://giscus.app) |
-| Custom domain | Add a `CNAME` file containing your domain |
+| Landing page headline | `hero` block in `_config.yml` |
+| Colors and fonts | variables at the top of `assets/css/style.css` |
+| Navigation, footer | `_layouts/default.html` |
+| Post cards | `_includes/card.html` |
+| Featured post | add `featured: true` to a post's front matter (otherwise the newest post is used) |
 
 ## Front matter reference
 

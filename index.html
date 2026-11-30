@@ -1,18 +1,60 @@
 ---
 layout: default
 ---
-<section class="intro">
-  <p class="eyebrow">// latest Articles</p>
-  <p class="lede">{{ site.description }}</p>
+{% assign featured = site.posts | where: "featured", true | first | default: site.posts.first %}
+{% assign all_tags = site.tags | sort %}
+{% assign latest = site.posts | where_exp: "p", "p.url != featured.url" %}
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">{{ site.hero.eyebrow }}</p>
+      <h1>{{ site.hero.title }} <span class="accent">{{ site.hero.title_accent }}</span></h1>
+      <p class="hero-sub">{{ site.hero.subtitle }}</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="{{ '/blog/' | relative_url }}">Read the blog</a>
+        <a class="btn btn-ghost" href="{{ '/subscribe/' | relative_url }}">Subscribe</a>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="layer" style="--i:0;--dot:#6FE0ED"><b>edge</b> CDN · WAF · TLS</div>
+      <div class="layer" style="--i:1;--dot:#5198FB"><b>services</b> APIs · queues · jobs</div>
+      <div class="layer" style="--i:2;--dot:#B6F27A"><b>data</b> Postgres · cache · search</div>
+      <div class="layer" style="--i:3;--dot:#FFB27A"><b>infra</b> compute · network · CI/CD</div>
+    </div>
+  </div>
+  <div class="wrap stats">
+    <div><b>{{ site.posts.size }}</b><span>articles</span></div>
+    <div><b>{{ site.tags.size }}</b><span>topics</span></div>
+    <div><b>{{ site.data.authors.size }}</b><span>{% if site.data.authors.size == 1 %}author{% else %}authors{% endif %}</span></div>
+    <div><b>{{ site.posts.first.date | date: "%b %Y" }}</b><span>last published</span></div>
+  </div>
 </section>
 
-<ol class="entries">
-  {% for post in paginator.posts %}{% include entry.html post=post %}{% endfor %}
-</ol>
-
-{% if paginator.total_pages > 1 %}
-<nav class="pager" aria-label="Pagination">
-  {% if paginator.previous_page %}<a href="{{ paginator.previous_page_path | relative_url }}"><span>Newer</span>Page {{ paginator.previous_page }}</a>{% else %}<span></span>{% endif %}
-  {% if paginator.next_page %}<a class="next" href="{{ paginator.next_page_path | relative_url }}"><span>Older</span>Page {{ paginator.next_page }}</a>{% endif %}
-</nav>
+{% if featured %}
+<section class="wrap section">
+  <div class="section-head"><h2>Featured</h2></div>
+  {% include feature.html post=featured %}
+</section>
 {% endif %}
+
+<section class="wrap section tight">
+  <div class="section-head"><h2>Topics</h2><a href="{{ '/tags/' | relative_url }}">All topics &rarr;</a></div>
+  <div class="chips">
+    {% for tag in all_tags %}<a class="chip" href="{{ '/blog/' | relative_url }}#{{ tag[0] | slugify }}">{{ tag[0] }} <small>{{ tag[1].size }}</small></a>{% endfor %}
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head"><h2>Latest articles</h2><a href="{{ '/blog/' | relative_url }}">View all &rarr;</a></div>
+  <div class="grid">{% for post in latest limit: 3 %}{% include card.html post=post %}{% endfor %}</div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head"><h2>What you'll find here</h2></div>
+  <div class="trio">
+    <div class="tile"><span class="num">01</span><h3>Deep dives</h3><p>How the pieces really work: databases, networking, runtimes, and the trade-offs behind them.</p></div>
+    <div class="tile"><span class="num">02</span><h3>Hands-on guides</h3><p>Step-by-step walkthroughs with code you can copy, run, and adapt to your own stack.</p></div>
+    <div class="tile"><span class="num">03</span><h3>Field notes</h3><p>Lessons from shipping and operating software: what broke, why, and what we changed.</p></div>
+  </div>
+</section>

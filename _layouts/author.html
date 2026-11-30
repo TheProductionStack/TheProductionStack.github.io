@@ -4,8 +4,8 @@ layout: default
 {% assign a = site.data.authors[page.author_id] %}
 {% assign avatar = a.avatar | default: '/assets/images/avatar.svg' | relative_url %}
 {% assign count = 0 %}
-{% capture list %}{% for post in site.posts %}{% assign pa = post.author | default: site.default_author %}{% if pa == page.author_id %}{% assign count = count | plus: 1 %}{% include entry.html post=post %}{% endif %}{% endfor %}{% endcapture %}
-<section class="author-head">
+{% capture list %}{% for post in site.posts %}{% assign pa = post.author | default: site.default_author %}{% if pa == page.author_id %}{% assign count = count | plus: 1 %}{% include card.html post=post %}{% endif %}{% endfor %}{% endcapture %}
+<section class="wrap author-head">
   <img src="{{ avatar }}" alt="Photo of {{ a.name }}" width="104" height="104">
   <div>
     <p class="eyebrow">{{ a.role }}</p>
@@ -19,5 +19,7 @@ layout: default
     </p>
   </div>
 </section>
-<h2 class="section-title">{{ count }} article{% if count != 1 %}s{% endif %} by {{ a.name }}</h2>
-<ol class="entries">{{ list }}</ol>
+<section class="wrap section tight">
+  <p class="eyebrow">{{ count }} article{% if count != 1 %}s{% endif %} by {{ a.name }}</p>
+  <div class="grid">{{ list }}</div>
+</section>

@@ -5,25 +5,27 @@ layout: default
 {% assign a = site.data.authors[aid] %}
 {% assign author_url = '/authors/' | append: aid | append: '/' | relative_url %}
 {% assign avatar = a.avatar | default: '/assets/images/avatar.svg' | relative_url %}
-<article class="post h-entry">
+{% assign first_tag = page.tags | first %}
+{% assign v = page.title | size | modulo: 6 %}
+<article class="wrap post h-entry">
   <header class="post-head">
+    <p class="crumbs"><a href="{{ '/blog/' | relative_url }}">Blog</a>{% if first_tag %} <span>/</span> <a href="{{ '/blog/' | relative_url }}#{{ first_tag | slugify }}">{{ first_tag }}</a>{% endif %}</p>
     <h1 class="p-name">{{ page.title }}</h1>
     {% if page.description %}<p class="dek">{{ page.description }}</p>{% endif %}
     <div class="byline">
-      <img src="{{ avatar }}" alt="" width="32" height="32">
+      <img src="{{ avatar }}" alt="" width="36" height="36">
       <a class="p-author" href="{{ author_url }}">{{ a.name | default: aid }}</a>
-      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
       <span>{{ content | number_of_words | divided_by: 200 | plus: 1 }} min read</span>
     </div>
-    {% if page.tags.size > 0 %}
-    <p class="tags">{% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}</p>
-    {% endif %}
   </header>
 
   {% if page.image %}
     {% assign cover = page.image %}
     {% unless cover contains '://' %}{% assign cover = cover | relative_url %}{% endunless %}
     <img class="cover" src="{{ cover }}" alt="{{ page.image_alt | default: page.title }}">
+  {% else %}
+    <div class="art banner v{{ v }}" aria-hidden="true"><span>{{ first_tag | default: 'post' }}</span></div>
   {% endif %}
 
   <div class="post-grid">
@@ -41,10 +43,13 @@ layout: default
     </div>
   </aside>
 
-  <nav class="pager" aria-label="More posts">
-    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>Older</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
-    {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>Newer</span>{{ page.next.title }}</a>{% endif %}
-  </nav>
+  {% assign others = site.posts | where_exp: "p", "p.url != page.url" %}
+  {% if others.size > 0 %}
+  <section class="keep-reading">
+    <h2>Keep reading</h2>
+    <div class="grid">{% for p in others limit: 3 %}{% include card.html post=p %}{% endfor %}</div>
+  </section>
+  {% endif %}
 
   {% include comments.html %}
 </article>

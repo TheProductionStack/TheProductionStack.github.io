@@ -1,0 +1,18 @@
+{% assign aid = include.post.author | default: site.default_author %}
+{% assign a = site.data.authors[aid] %}
+{% assign v = include.post.title | size | modulo: 6 %}
+{% assign first_tag = include.post.tags | first %}
+<article class="card" data-tags="{% for t in include.post.tags %}{{ t | slugify }} {% endfor %}">
+  {% if include.post.image %}
+    {% assign img = include.post.image %}
+    {% unless img contains '://' %}{% assign img = img | relative_url %}{% endunless %}
+    <div class="art has-img"><img src="{{ img }}" alt="" loading="lazy"></div>
+  {% else %}
+    <div class="art v{{ v }}" aria-hidden="true"><span>{{ first_tag | default: 'post' }}</span></div>
+  {% endif %}
+  <div class="card-body">
+    {% if first_tag %}<a class="pill" href="{{ '/blog/' | relative_url }}#{{ first_tag | slugify }}">{{ first_tag }}</a>{% endif %}
+    <h3><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h3>
+    <p class="meta">{{ a.name | default: aid }} &middot; {{ include.post.date | date: "%b %-d, %Y" }} &middot; {{ include.post.content | number_of_words | divided_by: 200 | plus: 1 }} min read</p>
+  </div>
+</article>

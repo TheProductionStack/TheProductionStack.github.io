@@ -1,0 +1,43 @@
+---
+layout: default
+title: About
+permalink: /about/
+description: What The Production Stack is about, who writes it, and how to get in touch.
+---
+<section class="wrap page-head">
+  <p class="eyebrow">// about</p>
+  <h1>Writing about software that has to stay up</h1>
+  <p class="sub">{{ site.title }} is an engineering blog about the systems behind real products. We write about what we build, how it behaves under load, and what we'd do differently next time.</p>
+</section>
+
+<section class="wrap section tight">
+  <div class="section-head"><h2>What we cover</h2></div>
+  <div class="trio">
+    <div class="tile"><span class="num">&gt;_</span><h3>Infrastructure</h3><p>Servers, containers, networking, deployment, and the tooling that keeps releases boring.</p></div>
+    <div class="tile"><span class="num">{}</span><h3>Application code</h3><p>Patterns, libraries, and small utilities, with tests and honest trade-offs.</p></div>
+    <div class="tile"><span class="num">db</span><h3>Data</h3><p>Databases, caching, queues, and how they fail when traffic grows.</p></div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head"><h2>Meet the authors</h2></div>
+  <div class="people">
+    {% for entry in site.data.authors %}
+    {% assign aid = entry[0] %}{% assign a = entry[1] %}
+    <a class="person" href="{{ '/authors/' | append: aid | append: '/' | relative_url }}">
+      <img src="{{ a.avatar | default: '/assets/images/avatar.svg' | relative_url }}" alt="" width="72" height="72">
+      <div>
+        <h3>{{ a.name }}</h3>
+        <p class="role">{{ a.role }}</p>
+        <p>{{ a.bio }}</p>
+        <span class="more">Read their articles &rarr;</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap section tight">
+  <div class="section-head"><h2>Get in touch</h2></div>
+  <p class="lead">Questions, corrections, or ideas for a post? {% assign d = site.data.authors[site.default_author] %}Email <a href="mailto:{{ d.email }}">{{ d.email }}</a>{% if site.social.github != "" %} or open an issue on <a href="https://github.com/{{ site.social.github }}">GitHub</a>{% endif %}.</p>
+</section>

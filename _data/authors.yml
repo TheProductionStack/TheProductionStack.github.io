@@ -1,11 +1,11 @@
 # One entry per author. The key (your-name) is what posts reference with `author: your-name`.
 your-name:
-  name: Armstrong Asenavi
-  role: Full Stack AI engineer
+  name: Your Name
+  role: Software engineer
   bio: I write about the things I build and break, with working examples and honest lessons.
   email: you@example.com
   avatar: /assets/images/avatar.svg     # path to a square image (PNG, JPG, or SVG)
-  github: https://github.com/ArmstrongA
-  twitter: https://x.com/ProductionStack
-  linkedin: https://www.linkedin.com/in/armstrong-asenavi-91b37030/
-  website: https://theproductionstack.github.io/
+  github: your-username
+  twitter: your-handle
+  linkedin: your-handle
+  website: https://example.com

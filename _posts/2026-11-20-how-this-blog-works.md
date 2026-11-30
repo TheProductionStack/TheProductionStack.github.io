@@ -18,7 +18,7 @@ layout: post
 title: Your post title
 description: One sentence shown on the home page, in search, and in link previews.
 date: 2026-12-01 09:00:00 +0000
-author: Armstrong Asenavi            # a key from _data/authors.yml
+author: your-name            # a key from _data/authors.yml
 tags: [python, performance]
 image: /assets/images/posts/my-cover.png   # optional cover and social card
 image_alt: Short description of the cover   # optional
@@ -46,9 +46,10 @@ Inline code such as `bundle exec jekyll serve` is styled too.
 ## What's built in
 
 - **Search.** Press `/` anywhere to search titles, tags, and post text.
-- **Dark mode.** It follows your system setting and remembers the toggle.
+- **Light and dark themes.** The site opens in dark mode and remembers your choice if you switch.
 - **Table of contents.** Posts with three or more headings get one beside the text.
-- **Tags, archive, RSS, and sitemap.** All generated from your posts.
+- **Topics, archive, RSS, and sitemap.** The Blog page filters posts by topic, and everything is generated from your posts.
+- **Author pages.** Every post links to its author's bio and a page listing all their articles.
 - **Notes.** Add `{: .note}` under a paragraph to turn it into a callout.
 
 Tip: use `<!--more-->` or the `description` field to control the summary shown on the home page.

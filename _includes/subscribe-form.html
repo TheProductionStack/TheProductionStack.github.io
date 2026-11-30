@@ -1,0 +1,21 @@
+{% assign sub = site.subscribe %}
+{% if sub.form_action and sub.form_action != "" %}
+  <form class="sub-form" action="{{ sub.form_action }}" method="post" target="_blank" rel="noopener">
+    <label class="sr" for="sub-email-{{ include.id }}">Email address</label>
+    <input id="sub-email-{{ include.id }}" type="email" name="{{ sub.email_field | default: 'email' }}" placeholder="you@company.com" autocomplete="email" required>
+    {% for f in sub.hidden_fields %}<input type="hidden" name="{{ f[0] }}" value="{{ f[1] }}">{% endfor %}
+    <button class="btn btn-primary" type="submit">Subscribe</button>
+  </form>
+  <p class="form-note">No spam. Unsubscribe any time.</p>
+{% elsif sub.embed_url and sub.embed_url != "" %}
+  {% if include.page_mode %}
+    <iframe class="sub-embed" src="{{ sub.embed_url }}" height="{{ sub.embed_height | default: 320 }}" title="Subscribe to the newsletter" loading="lazy"></iframe>
+  {% else %}
+    <a class="btn btn-primary" href="{{ '/subscribe/' | relative_url }}">Subscribe by email</a>
+  {% endif %}
+{% else %}
+  <div class="notice">
+    <p><strong>Email signup is coming soon.</strong> In the meantime, follow along with the RSS feed.</p>
+    <a class="btn btn-primary btn-sm" href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a>
+  </div>
+{% endif %}

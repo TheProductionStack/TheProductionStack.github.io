@@ -1,0 +1,35 @@
+---
+layout: default
+title: Subscribe
+permalink: /subscribe/
+description: Get new articles from The Production Stack by email or RSS.
+hide_cta: true
+---
+<section class="wrap page-head">
+  <p class="eyebrow">// subscribe</p>
+  <h1>Get new articles in your inbox</h1>
+  <p class="sub">Hands-on engineering writing about running real systems, delivered when we publish. No spam, and you can unsubscribe at any time.</p>
+</section>
+
+<section class="wrap section tight">
+  <div class="sub-grid">
+    <div class="panel">{% include subscribe-form.html id="page" page_mode=true %}</div>
+    <div class="panel">
+      <h2>What you'll get</h2>
+      <ul class="ticks">
+        <li>New articles as they're published</li>
+        <li>Code you can copy, run, and adapt</li>
+        <li>Lessons from real production incidents</li>
+        <li>Nothing else: no ads, no selling your address</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section tight">
+  <div class="panel">
+    <h2>Prefer RSS?</h2>
+    <p>Add <a href="{{ '/feed.xml' | relative_url }}">the RSS feed</a> to any feed reader, such as Feedly, Inoreader, or NetNewsWire, and new posts will show up automatically.</p>
+    <p><a class="btn btn-ghost btn-sm" href="{{ '/feed.xml' | relative_url }}">Open RSS feed</a></p>
+  </div>
+</section>

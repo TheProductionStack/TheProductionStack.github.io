@@ -1,18 +1,33 @@
 # ---- Site settings: edit these first ----
-title: Signal & Source
-description: Notes on software, systems, and the details that make them work.
-url: "https://theproductionstack.github.io"   # your GitHub Pages address
-baseurl: ""                              # "" for USERNAME.github.io, or "/repo-name" for a project site
+title: The Production Stack
+description: Engineering notes on the systems behind real products: infrastructure, databases, deployment, and the lessons from running them.
+url: "https://theproductionstack.github.io"
+baseurl: ""
 lang: en
 
 # Default author: must match a key in _data/authors.yml
-default_author: Armstrong Asenavi
+default_author: your-name
 
-# Site-wide links shown in the footer (author profiles live in _data/authors.yml)
+# Landing page hero
+hero:
+  eyebrow: "Engineering · Infrastructure · AI"
+  title: "Engineering notes for the"
+  title_accent: "production stack."
+  subtitle: "Practical guides, deep dives, and field notes on building, deploying, and running software that has to stay up."
+
+# Newsletter: fill in ONE of the two options after creating an account with a provider.
+# See the README ("Newsletter setup") for exact values per provider.
+subscribe:
+  form_action: ""          # Option A: the provider's HTML form URL (Buttondown, Kit, ...)
+  email_field: "email"     # name of the email input the provider expects
+  hidden_fields: {}        # extra hidden inputs, e.g. { embed: "1" }
+  embed_url: ""            # Option B: a hosted form URL shown in an iframe (Substack, beehiiv, ...)
+  embed_height: 320
+
 social:
-  github: https://github.com/ArmstrongA
-  twitter: https://x.com/ProductionStack      # optional, remove if unused
-  linkedin: your-handle     # optional, remove if unused
+  github: TheProductionStack
+  twitter: ""
+  linkedin: ""
 
 # Optional comments via giscus (https://giscus.app). Leave repo empty to disable.
 giscus:
@@ -28,8 +43,6 @@ kramdown:
   input: GFM
   syntax_highlighter: rouge
 permalink: /:year/:month/:title/
-paginate: 6
-paginate_path: "/page/:num/"
 
 collections:
   authors:
@@ -46,5 +59,4 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
-  - jekyll-paginate
 exclude: [README.md, Gemfile, Gemfile.lock, vendor]
