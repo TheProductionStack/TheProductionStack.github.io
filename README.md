@@ -23,6 +23,16 @@ A multi-page technical blog with a landing page, blog index with topic filters, 
 
 The Subscribe page and the signup band shown above the footer on every page read the `subscribe` block in `_config.yml`. Until you fill it in, visitors see an RSS button instead of a form.
 
+**Kit (recommended).** In Kit, create a form (Grow → Landing Pages & Forms → Form), open it, choose **Embed**, then the **HTML** tab. Find the `<form action="...">` URL in that code and paste it below. Kit's email input is named `email_address`:
+
+```yaml
+subscribe:
+  form_action: "https://app.kit.com/forms/1234567/subscriptions"   # use the URL from YOUR embed code
+  email_field: "email_address"
+  hidden_fields: {}
+  embed_url: ""
+```
+
 **Option A: HTML form (best look, fully styled by this theme).** Create an account with a provider, find its "embed" or "form" settings, and copy the form's action URL into `form_action`. Set `email_field` to the input name the provider expects and add any required hidden fields. For example, Buttondown's embed form looks like this (check it against the code your own dashboard shows):
 
 ```yaml

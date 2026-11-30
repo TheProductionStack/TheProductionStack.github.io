@@ -108,17 +108,30 @@
   var dlg = document.getElementById('search');
   var input = document.getElementById('search-input');
   var results = document.getElementById('search-results');
-  var index = null;
+  var index = null, loading = null;
 
+  function say(text) {
+    results.textContent = '';
+    var li = document.createElement('li');
+    li.className = 'search-hint';
+    li.textContent = text;
+    results.appendChild(li);
+  }
+  function unavailable() { say('Search is unavailable right now. Please try again later.'); }
   function load() {
     if (index) return Promise.resolve(index);
-    return fetch(window.SEARCH_URL).then(function (r) { return r.json(); }).then(function (d) { index = d; return d; });
+    if (!loading) {
+      loading = fetch(window.SEARCH_URL, { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) { index = d; return d; })
+        .catch(function (err) { loading = null; console.error('Search index failed to load:', err); throw err; });
+    }
+    return loading;
   }
   function openSearch() {
-    if (!dlg.showModal) return;
-    dlg.showModal();
+    if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else { dlg.setAttribute('open', ''); }
     input.focus();
-    load();
+    load().catch(unavailable);
   }
   function run() {
     var q = input.value.trim().toLowerCase();
@@ -127,7 +140,9 @@
     var terms = q.split(/\s+/);
     var hits = [];
     index.forEach(function (p) {
-      var title = p.title.toLowerCase(), tags = p.tags.join(' ').toLowerCase(), text = p.text.toLowerCase();
+      var title = (p.title || '').toLowerCase();
+      var tags = (p.tags || []).join(' ').toLowerCase();
+      var text = (p.text || '').toLowerCase();
       var score = 0, ok = terms.every(function (t) {
         var s = (title.indexOf(t) > -1 ? 5 : 0) + (tags.indexOf(t) > -1 ? 3 : 0) + (text.indexOf(t) > -1 ? 1 : 0);
         score += s;
@@ -136,21 +151,16 @@
       if (ok) hits.push({ p: p, score: score });
     });
     hits.sort(function (a, b) { return b.score - a.score; });
-    if (!hits.length) {
-      var none = document.createElement('li');
-      none.className = 'search-hint';
-      none.textContent = 'No posts match "' + input.value + '". Try fewer or different words.';
-      results.appendChild(none);
-      return;
-    }
+    if (!hits.length) { say('No articles match "' + input.value + '". Try fewer or different words.'); return; }
     hits.slice(0, 8).forEach(function (h) {
       var li = document.createElement('li');
       var a = document.createElement('a');
       a.href = h.p.url;
       a.textContent = h.p.title;
       var small = document.createElement('small');
-      var i = h.p.text.toLowerCase().indexOf(terms[0]);
-      var snip = i > -1 ? h.p.text.slice(Math.max(0, i - 50), i + 110) : h.p.text.slice(0, 140);
+      var text = h.p.text || '';
+      var i = text.toLowerCase().indexOf(terms[0]);
+      var snip = i > -1 ? text.slice(Math.max(0, i - 50), i + 110) : text.slice(0, 140);
       small.textContent = h.p.date + ' \u2014 ' + snip;
       a.appendChild(small);
       li.appendChild(a);
@@ -158,10 +168,14 @@
     });
   }
   document.getElementById('search-open').addEventListener('click', openSearch);
-  input.addEventListener('input', function () { load().then(run); });
-  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  input.addEventListener('input', function () {
+    if (!input.value.trim()) { results.textContent = ''; return; }
+    load().then(run).catch(unavailable);
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) { dlg.close ? dlg.close() : dlg.removeAttribute('open'); } });
   document.addEventListener('keydown', function (e) {
     var tag = (e.target.tagName || '').toLowerCase();
     if (e.key === '/' && tag !== 'input' && tag !== 'textarea') { e.preventDefault(); openSearch(); }
+    if (e.key === 'Escape' && !dlg.showModal) dlg.removeAttribute('open');
   });
 })();

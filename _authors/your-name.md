@@ -1,4 +1,4 @@
 ---
-author_id: your-name
-title: Your Name
+author_id: Armstrong Asenavi
+title: Full Stack AI Engineer
 ---

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Why your app falls over at 100 users: Postgres connection pooling
+title: "Why your app falls over at 100 users: Postgres connection pooling"
 description: Every Postgres connection is a process. Here is how to see the problem, and how PgBouncer fixes it.
 date: 2026-11-07 09:00:00 +0000
 author: your-name

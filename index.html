@@ -23,12 +23,6 @@ layout: default
       <div class="layer" style="--i:3;--dot:#FFB27A"><b>infra</b> compute · network · CI/CD</div>
     </div>
   </div>
-  <div class="wrap stats">
-    <div><b>{{ site.posts.size }}</b><span>articles</span></div>
-    <div><b>{{ site.tags.size }}</b><span>topics</span></div>
-    <div><b>{{ site.data.authors.size }}</b><span>{% if site.data.authors.size == 1 %}author{% else %}authors{% endif %}</span></div>
-    <div><b>{{ site.posts.first.date | date: "%b %Y" }}</b><span>last published</span></div>
-  </div>
 </section>
 
 {% if featured %}

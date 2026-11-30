@@ -6,7 +6,7 @@ baseurl: ""
 lang: en
 
 # Default author: must match a key in _data/authors.yml
-default_author: your-name
+default_author: Armstrong Asenavi
 
 # Landing page hero
 hero:
@@ -18,8 +18,8 @@ hero:
 # Newsletter: fill in ONE of the two options after creating an account with a provider.
 # See the README ("Newsletter setup") for exact values per provider.
 subscribe:
-  form_action: ""          # Option A: the provider's HTML form URL (Buttondown, Kit, ...)
-  email_field: "email"     # name of the email input the provider expects
+  form_action: "https://the-production-stack.kit.com/a7c2dacebf"          # Option A: paste your Kit form URL here (see README), e.g. https://app.kit.com/forms/1234567/subscriptions
+  email_field: "email_address"   # Kit uses email_address (Buttondown uses email)
   hidden_fields: {}        # extra hidden inputs, e.g. { embed: "1" }
   embed_url: ""            # Option B: a hosted form URL shown in an iframe (Substack, beehiiv, ...)
   embed_height: 320
@@ -28,6 +28,10 @@ social:
   github: TheProductionStack
   twitter: ""
   linkedin: ""
+
+# Google Search Console verification (outputs the meta tag via jekyll-seo-tag)
+webmaster_verifications:
+  google: Q-Mr_MMxqxSrmuy74W-8BouVLZc6kxBdD8t2a4Yu_ps
 
 # Optional comments via giscus (https://giscus.app). Leave repo empty to disable.
 giscus:
