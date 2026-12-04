@@ -18,7 +18,7 @@ layout: post
 title: Your post title
 description: One sentence shown on the home page, in search, and in link previews.
 date: 2026-12-01 09:00:00 +0000
-author: your-name            # a key from _data/authors.yml
+author: armstrong-asenavi            # a key from _data/authors.yml
 tags: [python, performance]
 image: /assets/images/posts/my-cover.png   # optional cover and social card
 image_alt: Short description of the cover   # optional

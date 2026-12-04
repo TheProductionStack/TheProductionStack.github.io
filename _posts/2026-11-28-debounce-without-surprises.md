@@ -2,7 +2,7 @@
 layout: post
 title: Debouncing without surprises in TypeScript
 date: 2026-11-28 09:00:00 +0000
-author: your-name
+author: armstrong-asenavi
 image: /assets/images/posts/debounce-cover.svg
 image_alt: The text debounce() on a blue gradient background
 description: A small, typed debounce utility that supports cancel, flush, and leading-edge calls, and the tests that keep it honest.

@@ -3,7 +3,7 @@ layout: post
 title: "How we cover AI news: sources, speed, and corrections"
 description: What a briefing on The Production Stack looks like, how we source it, and how we handle mistakes.
 date: 2026-12-02 09:00:00 +0000
-author: your-name
+author: armstrong-asenavi
 category: news
 tags: [ai, editorial]
 ---

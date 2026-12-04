@@ -3,7 +3,7 @@ layout: post
 title: Zero-downtime deploys with Nginx and a health check
 description: Start the new version beside the old one, prove it is healthy, then switch traffic with a graceful reload.
 date: 2026-11-14 09:00:00 +0000
-author: your-name
+author: armstrong-asenavi
 tags: [devops, nginx]
 ---
 Most deploy outages come from one mistake: traffic is sent to a process that is not ready yet. The fix is simple to describe. Run the new version next to the old one, wait until it answers a health check, then move traffic across.

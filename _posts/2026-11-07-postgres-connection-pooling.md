@@ -3,7 +3,7 @@ layout: post
 title: "Why your app falls over at 100 users: Postgres connection pooling"
 description: Every Postgres connection is a process. Here is how to see the problem, and how PgBouncer fixes it.
 date: 2026-11-07 09:00:00 +0000
-author: your-name
+author: armstrong-asenavi
 tags: [postgres, databases]
 ---
 A new app works fine in development, then starts throwing "too many clients" errors the moment real traffic arrives. The cause is usually not slow queries. It is connections.

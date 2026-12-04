@@ -1,12 +1,12 @@
 # One entry per author. The key (your-name) is what posts reference with `author: your-name`.
-your-name:
+armstrong-asenavi:
   name: Armstrong Asenavi
   role: Full Stack AI Engineer              # shown next to your name on every post
   byline: Writes about infrastructure, databases, and shipping software that stays up.   # one-line tagline on your author page
   bio: I write about the things I build and break, with working examples and honest lessons.
   email: zattuwriter@gmail.com
   avatar: /assets/images/AA_fbphoto.JPG     # path to a square image (PNG, JPG, or SVG)
-  github: Armstrong A
+  github: ArmstrongA
   X: https://x.com/ProductionStack
   linkedin: https://www.linkedin.com/company/the-production-stack
   website: https://theproductionstack.github.io/
