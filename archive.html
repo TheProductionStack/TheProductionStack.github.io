@@ -8,7 +8,7 @@ permalink: /archive/
 <h2>{{ year.name }}</h2>
 <ul class="plain">
   {% for post in year.items %}
-  <li><time>{{ post.date | date: "%b %-d" }}</time> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+  <li><time>{{ post.date | date: "%b %-d" }}</time> <a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.category == 'news' %} <span class="pill news">News</span>{% endif %}</li>
   {% endfor %}
 </ul>
 {% endfor %}

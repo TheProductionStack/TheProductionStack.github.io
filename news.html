@@ -1,0 +1,28 @@
+---
+layout: default
+title: AI News
+permalink: /news/
+description: Fast, sourced briefings on what's happening in AI right now, and what it means for people who build and run software.
+---
+{% assign news = site.posts | where: "category", "news" %}
+<section class="wrap page-head">
+  <p class="eyebrow">// ai news <span class="hot">hot</span></p>
+  <h1>What's happening in AI, and why it matters to engineers</h1>
+  <p class="sub">Short, sourced briefings on the news that affects how we build and run software. Every story links to its primary sources.</p>
+  <p class="hero-cta"><a class="btn btn-primary btn-sm" href="{{ '/subscribe/' | relative_url }}">Get briefings by email</a> <a class="btn btn-ghost btn-sm" href="{{ '/feed/news.xml' | relative_url }}">News RSS</a></p>
+</section>
+
+{% if news.size > 0 %}
+<section class="wrap section tight">
+  <div class="section-head"><h2>Latest</h2></div>
+  {% include feature.html post=news.first %}
+</section>
+{% if news.size > 1 %}
+<section class="wrap section tight">
+  <div class="section-head"><h2>Earlier briefings</h2></div>
+  <div class="news-list">{% for post in news offset: 1 %}{% include news-row.html post=post %}{% endfor %}</div>
+</section>
+{% endif %}
+{% else %}
+<section class="wrap section tight"><p class="lead">No briefings yet. Check back soon.</p></section>
+{% endif %}

@@ -4,9 +4,10 @@ description: "Engineering notes on the systems behind real products: infrastruct
 url: "https://theproductionstack.github.io"
 baseurl: ""
 lang: en
+image: /assets/images/og-default.png   # default social-share image
 
 # Default author: must match a key in _data/authors.yml
-default_author: Armstrong Asenavi
+default_author: your-name
 
 # Landing page hero
 hero:
@@ -18,7 +19,7 @@ hero:
 # Newsletter: fill in ONE of the two options after creating an account with a provider.
 # See the README ("Newsletter setup") for exact values per provider.
 subscribe:
-  form_action: "https://app.kit.com/forms/10262972/subscriptions"          # Option A: paste your Kit form URL here (see README), e.g. https://app.kit.com/forms/1234567/subscriptions
+  form_action: ""          # Option A: paste your Kit form URL here (see README), e.g. https://app.kit.com/forms/1234567/subscriptions
   email_field: "email_address"   # Kit uses email_address (Buttondown uses email)
   hidden_fields: {}        # extra hidden inputs, e.g. { embed: "1" }
   embed_url: ""            # Option B: a hosted form URL shown in an iframe (Substack, beehiiv, ...)
@@ -58,6 +59,10 @@ defaults:
     values: { layout: post }
   - scope: { path: "", type: authors }
     values: { layout: author }
+
+feed:
+  categories:
+    - news            # also publishes /feed/news.xml
 
 plugins:
   - jekyll-feed

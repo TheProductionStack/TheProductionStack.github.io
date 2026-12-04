@@ -3,13 +3,15 @@ layout: default
 ---
 {% assign a = site.data.authors[page.author_id] %}
 {% assign avatar = a.avatar | default: '/assets/images/avatar.svg' | relative_url %}
-{% assign count = 0 %}
-{% capture list %}{% for post in site.posts %}{% assign pa = post.author | default: site.default_author %}{% if pa == page.author_id %}{% assign count = count | plus: 1 %}{% include card.html post=post %}{% endif %}{% endfor %}{% endcapture %}
+{% assign n_art = 0 %}{% assign n_news = 0 %}
+{% capture art_list %}{% for post in site.posts %}{% assign pa = post.author | default: site.default_author %}{% if pa == page.author_id and post.category != 'news' %}{% assign n_art = n_art | plus: 1 %}{% include card.html post=post %}{% endif %}{% endfor %}{% endcapture %}
+{% capture news_list %}{% for post in site.posts %}{% assign pa = post.author | default: site.default_author %}{% if pa == page.author_id and post.category == 'news' %}{% assign n_news = n_news | plus: 1 %}{% include news-row.html post=post %}{% endif %}{% endfor %}{% endcapture %}
 <section class="wrap author-head">
-  <img src="{{ avatar }}" alt="Photo of {{ a.name }}" width="104" height="104">
+  <img src="{{ avatar }}" alt="Photo of {{ a.name }}" width="120" height="120">
   <div>
-    <p class="eyebrow">{{ a.role }}</p>
+    {% if a.role %}<p class="eyebrow">{{ a.role }}</p>{% endif %}
     <h1>{{ a.name }}</h1>
+    {% if a.byline %}<p class="byline-line">{{ a.byline }}</p>{% endif %}
     <p>{{ a.bio }}</p>
     <p class="author-links">
       {% if a.github %}<a href="https://github.com/{{ a.github }}">GitHub</a>{% endif %}
@@ -19,7 +21,21 @@ layout: default
     </p>
   </div>
 </section>
+
+{% if n_art > 0 %}
 <section class="wrap section tight">
-  <p class="eyebrow">{{ count }} article{% if count != 1 %}s{% endif %} by {{ a.name }}</p>
-  <div class="grid">{{ list }}</div>
+  <div class="section-head"><h2>Articles by {{ a.name }}</h2><span class="meta">{{ n_art }} article{% if n_art != 1 %}s{% endif %}</span></div>
+  <div class="grid">{{ art_list }}</div>
 </section>
+{% endif %}
+
+{% if n_news > 0 %}
+<section class="wrap section tight">
+  <div class="section-head"><h2>AI news by {{ a.name }}</h2><span class="meta">{{ n_news }} brief{% if n_news != 1 %}s{% endif %}</span></div>
+  <div class="news-list">{{ news_list }}</div>
+</section>
+{% endif %}
+
+{% if n_art == 0 and n_news == 0 %}
+<section class="wrap section tight"><p class="lead">No articles published yet.</p></section>
+{% endif %}

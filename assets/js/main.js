@@ -84,6 +84,39 @@
     }
   }
 
+  /* Post: reading progress, heading anchors, copy link */
+  var bar = document.getElementById('progress');
+  if (prose && bar) {
+    var update = function () {
+      var r = prose.getBoundingClientRect();
+      var total = r.height - window.innerHeight * 0.4;
+      var done = total > 0 ? Math.min(Math.max(-r.top / total, 0), 1) : 0;
+      bar.style.width = (done * 100) + '%';
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+  if (prose) {
+    prose.querySelectorAll('h2[id], h3[id]').forEach(function (h) {
+      var a = document.createElement('a');
+      a.className = 'anchor';
+      a.href = '#' + h.id;
+      a.setAttribute('aria-label', 'Link to this section');
+      a.textContent = '#';
+      h.appendChild(a);
+    });
+  }
+  var copyLink = document.getElementById('copy-link');
+  if (copyLink && navigator.clipboard) {
+    copyLink.addEventListener('click', function () {
+      navigator.clipboard.writeText(copyLink.dataset.url).then(function () {
+        copyLink.textContent = 'Copied';
+        setTimeout(function () { copyLink.textContent = 'Copy link'; }, 1500);
+      });
+    });
+  } else if (copyLink) { copyLink.hidden = true; }
+
   /* Code blocks: language label and copy button */
   document.querySelectorAll('div.highlighter-rouge').forEach(function (block) {
     var m = block.className.match(/language-([\w+-]+)/);
@@ -161,7 +194,7 @@
       var text = h.p.text || '';
       var i = text.toLowerCase().indexOf(terms[0]);
       var snip = i > -1 ? text.slice(Math.max(0, i - 50), i + 110) : text.slice(0, 140);
-      small.textContent = h.p.date + ' \u2014 ' + snip;
+      small.textContent = (h.p.category === 'news' ? 'News \u00b7 ' : '') + h.p.date + ' \u2014 ' + snip;
       a.appendChild(small);
       li.appendChild(a);
       results.appendChild(li);

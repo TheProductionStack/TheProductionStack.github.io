@@ -7,7 +7,8 @@ A multi-page technical blog with a landing page, blog index with topic filters, 
 | Page | File |
 | --- | --- |
 | Home (landing) | `index.html` |
-| Blog (filterable grid) | `blog.html` |
+| Blog (filterable grid of articles) | `blog.html` |
+| AI News (briefings) | `news.html` |
 | About | `about.html` |
 | Subscribe | `subscribe.html` |
 | Archive and Topics | `archive.html`, `tags.html` |
@@ -55,6 +56,27 @@ Always confirm the provider's current free-plan limits on its pricing page befor
 | Navigation, footer | `_layouts/default.html` |
 | Post cards | `_includes/card.html` |
 | Featured post | add `featured: true` to a post's front matter (otherwise the newest post is used) |
+
+## AI News
+
+News briefings are normal posts with one extra line in the front matter:
+
+```yaml
+category: news
+```
+
+They appear on the News page, the home page "AI news" section, and a separate feed at `/feed/news.xml`. They stay out of the Blog page grid. Copy `_drafts/news-brief-template.md` into `_posts/` (rename it to `YYYY-MM-DD-title.md`) to start a new briefing. Optional news fields:
+
+```yaml
+updated: 2026-12-04 15:30:00 +0000   # shows "Updated ..." in the post header
+sources:                             # shows a Sources list at the end
+  - title: "Original announcement"
+    url: "https://example.com/announcement"
+```
+
+## Authors
+
+Each post shows the author's name and job title (`role`) under the headline. Clicking the author opens `/authors/<id>/`, which shows their photo, role, one-line `byline`, bio, links, and every article and news briefing they wrote. Edit these in `_data/authors.yml`.
 
 ## Front matter reference
 

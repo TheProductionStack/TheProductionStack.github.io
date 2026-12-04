@@ -1,9 +1,11 @@
 ---
 layout: default
 ---
-{% assign featured = site.posts | where: "featured", true | first | default: site.posts.first %}
+{% assign articles = site.posts | where_exp: "p", "p.category != 'news'" %}
+{% assign news = site.posts | where: "category", "news" %}
+{% assign featured = articles | where: "featured", true | first | default: articles.first %}
+{% assign latest = articles | where_exp: "p", "p.url != featured.url" %}
 {% assign all_tags = site.tags | sort %}
-{% assign latest = site.posts | where_exp: "p", "p.url != featured.url" %}
 
 <section class="hero">
   <div class="wrap hero-grid">
@@ -32,10 +34,20 @@ layout: default
 </section>
 {% endif %}
 
+{% if news.size > 0 %}
+<section class="wrap section">
+  <div class="section-head"><h2>AI news <span class="hot">hot</span></h2><a href="{{ '/news/' | relative_url }}">All AI news &rarr;</a></div>
+  <div class="news-list">{% for post in news limit: 4 %}{% include news-row.html post=post %}{% endfor %}</div>
+</section>
+{% endif %}
+
 <section class="wrap section tight">
   <div class="section-head"><h2>Topics</h2><a href="{{ '/tags/' | relative_url }}">All topics &rarr;</a></div>
   <div class="chips">
-    {% for tag in all_tags %}<a class="chip" href="{{ '/blog/' | relative_url }}#{{ tag[0] | slugify }}">{{ tag[0] }} <small>{{ tag[1].size }}</small></a>{% endfor %}
+    {% for tag in all_tags %}
+      {% assign n = 0 %}{% for post in tag[1] %}{% if post.category != 'news' %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
+      {% if n > 0 %}<a class="chip" href="{{ '/blog/' | relative_url }}#{{ tag[0] | slugify }}">{{ tag[0] }} <small>{{ n }}</small></a>{% endif %}
+    {% endfor %}
   </div>
 </section>
 
@@ -46,9 +58,10 @@ layout: default
 
 <section class="wrap section">
   <div class="section-head"><h2>What you'll find here</h2></div>
-  <div class="trio">
+  <div class="tiles">
     <div class="tile"><span class="num">01</span><h3>Deep dives</h3><p>How the pieces really work: databases, networking, runtimes, and the trade-offs behind them.</p></div>
     <div class="tile"><span class="num">02</span><h3>Hands-on guides</h3><p>Step-by-step walkthroughs with code you can copy, run, and adapt to your own stack.</p></div>
     <div class="tile"><span class="num">03</span><h3>Field notes</h3><p>Lessons from shipping and operating software: what broke, why, and what we changed.</p></div>
+    <div class="tile"><span class="num">04</span><h3>AI news</h3><p>Fast, sourced briefings on what's happening in AI, and what it means for engineers.</p></div>
   </div>
 </section>

@@ -7,16 +7,25 @@ layout: default
 {% assign avatar = a.avatar | default: '/assets/images/avatar.svg' | relative_url %}
 {% assign first_tag = page.tags | first %}
 {% assign v = page.title | size | modulo: 6 %}
+{% assign is_news = false %}{% if page.category == 'news' %}{% assign is_news = true %}{% assign v = 4 %}{% endif %}
 <article class="wrap post h-entry">
   <header class="post-head">
-    <p class="crumbs"><a href="{{ '/blog/' | relative_url }}">Blog</a>{% if first_tag %} <span>/</span> <a href="{{ '/blog/' | relative_url }}#{{ first_tag | slugify }}">{{ first_tag }}</a>{% endif %}</p>
+    <p class="crumbs">
+      {% if is_news %}<a href="{{ '/news/' | relative_url }}">News</a>{% else %}<a href="{{ '/blog/' | relative_url }}">Blog</a>{% endif %}
+      {% if first_tag %}<span>/</span> <a href="{% if is_news %}{{ '/tags/' | relative_url }}{% else %}{{ '/blog/' | relative_url }}{% endif %}#{{ first_tag | slugify }}">{{ first_tag }}</a>{% endif %}
+    </p>
     <h1 class="p-name">{{ page.title }}</h1>
     {% if page.description %}<p class="dek">{{ page.description }}</p>{% endif %}
     <div class="byline">
-      <img src="{{ avatar }}" alt="" width="36" height="36">
-      <a class="p-author" href="{{ author_url }}">{{ a.name | default: aid }}</a>
-      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
-      <span>{{ content | number_of_words | divided_by: 200 | plus: 1 }} min read</span>
+      <a class="by-author" href="{{ author_url }}">
+        <img src="{{ avatar }}" alt="" width="44" height="44">
+        <span><strong class="p-author">{{ a.name | default: aid }}</strong>{% if a.role %}<small>{{ a.role }}</small>{% endif %}</span>
+      </a>
+      <p class="by-meta">
+        <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+        <span>{{ content | number_of_words | divided_by: 200 | plus: 1 }} min read</span>
+        {% if page.updated %}<span>Updated {{ page.updated | date: "%b %-d, %Y" }}</span>{% endif %}
+      </p>
     </div>
   </header>
 
@@ -25,12 +34,25 @@ layout: default
     {% unless cover contains '://' %}{% assign cover = cover | relative_url %}{% endunless %}
     <img class="cover" src="{{ cover }}" alt="{{ page.image_alt | default: page.title }}">
   {% else %}
-    <div class="art banner v{{ v }}" aria-hidden="true"><span>{{ first_tag | default: 'post' }}</span></div>
+    <div class="art banner v{{ v }}" aria-hidden="true"><span>{% if is_news %}news{% else %}{{ first_tag | default: 'post' }}{% endif %}</span></div>
   {% endif %}
 
   <div class="post-grid">
-    <div class="prose e-content">{{ content }}</div>
+    <div class="prose e-content">
+      {{ content }}
+      {% if page.sources %}
+      <h2 id="sources">Sources</h2>
+      <ol class="sources">{% for s in page.sources %}<li><a href="{{ s.url }}" rel="noopener">{{ s.title }}</a></li>{% endfor %}</ol>
+      {% endif %}
+    </div>
     <nav class="toc" aria-label="On this page"><p>On this page</p><ol id="toc-list"></ol></nav>
+  </div>
+
+  <div class="share">
+    <span>Share</span>
+    <a href="https://twitter.com/intent/tweet?text={{ page.title | url_encode }}&amp;url={{ page.url | absolute_url | url_encode }}" rel="noopener">X</a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}" rel="noopener">LinkedIn</a>
+    <button type="button" id="copy-link" data-url="{{ page.url | absolute_url }}">Copy link</button>
   </div>
 
   <aside class="bio" aria-label="About the author">
@@ -38,15 +60,23 @@ layout: default
     <div>
       <p class="label">Written by</p>
       <h2><a href="{{ author_url }}">{{ a.name | default: aid }}</a></h2>
-      <p>{{ a.bio }}</p>
-      <p class="more">View all articles &rarr;</p>
+      {% if a.role %}<p class="role">{{ a.role }}</p>{% endif %}
+      <p>{{ a.byline | default: a.bio }}</p>
+      <p class="more">View all articles by {{ a.name | default: aid }} &rarr;</p>
     </div>
   </aside>
 
-  {% assign others = site.posts | where_exp: "p", "p.url != page.url" %}
+  {% if is_news %}
+    {% assign pool = site.posts | where: "category", "news" %}
+    {% assign kr_title = "More AI news" %}
+  {% else %}
+    {% assign pool = site.posts | where_exp: "p", "p.category != 'news'" %}
+    {% assign kr_title = "Keep reading" %}
+  {% endif %}
+  {% assign others = pool | where_exp: "p", "p.url != page.url" %}
   {% if others.size > 0 %}
   <section class="keep-reading">
-    <h2>Keep reading</h2>
+    <h2>{{ kr_title }}</h2>
     <div class="grid">{% for p in others limit: 3 %}{% include card.html post=p %}{% endfor %}</div>
   </section>
   {% endif %}
