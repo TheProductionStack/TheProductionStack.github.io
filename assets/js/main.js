@@ -221,4 +221,35 @@
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
   });
+    /* Contact form: send in the background and show a status message */
+  var cform = document.getElementById('contact-form');
+  if (cform) {
+    var status = document.getElementById('contact-status');
+    cform.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = cform.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      status.className = 'form-status';
+      status.textContent = '';
+      fetch(cform.action, { method: 'POST', body: new FormData(cform), headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) {
+            return { ok: r.ok && d.success !== false, data: d };
+          });
+        })
+        .then(function (res) {
+          if (!res.ok) throw new Error((res.data && res.data.message) || 'Request failed');
+          cform.reset();
+          status.classList.add('ok');
+          status.textContent = 'Thanks! Your message has been sent. We will reply by email.';
+        })
+        .catch(function (err) {
+          console.error('Contact form failed:', err);
+          status.classList.add('err');
+          status.textContent = 'Sorry, something went wrong. Please try again in a moment.';
+        })
+        .then(function () { btn.disabled = false; btn.textContent = 'Send message'; });
+    });
+  }
 })();

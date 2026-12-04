@@ -1,0 +1,22 @@
+{% assign c = site.contact %}
+{% if c.form_action and c.form_action != "" %}
+<form class="contact-form" id="contact-form" action="{{ c.form_action }}" method="post">
+  <label>Name
+    <input type="text" name="name" autocomplete="name" required>
+  </label>
+  <label>Email
+    <input type="email" name="email" autocomplete="email" required>
+  </label>
+  <label>Message
+    <textarea name="message" rows="6" required></textarea>
+  </label>
+  {% for f in c.hidden_fields %}<input type="hidden" name="{{ f[0] }}" value="{{ f[1] }}">{% endfor %}
+  <input type="checkbox" class="hp" name="{{ c.honeypot | default: 'botcheck' }}" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn btn-primary" type="submit">Send message</button>
+  <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
+</form>
+{% else %}
+<div class="notice">
+  <p><strong>The contact form isn't switched on yet.</strong> Please check back soon.</p>
+</div>
+{% endif %}

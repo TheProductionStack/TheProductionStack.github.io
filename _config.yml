@@ -15,7 +15,14 @@ hero:
   title: "Engineering notes for the"
   title_accent: "production stack."
   subtitle: "Practical guides, deep dives, and field notes on building, deploying, and running software that has to stay up."
-
+# Add contact page
+contact:
+  form_action: "https://api.web3forms.com/submit"
+  hidden_fields:
+    access_key: "YOUR-ACCESS-KEY"
+    subject: "New message from The Production Stack"
+    from_name: "The Production Stack website"
+  honeypot: "botcheck"
 # Newsletter: fill in ONE of the two options after creating an account with a provider.
 # See the README ("Newsletter setup") for exact values per provider.
 subscribe:

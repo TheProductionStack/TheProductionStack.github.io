@@ -351,3 +351,19 @@ h1,h2,h3{text-wrap:balance}
 
 @media (max-width:40rem){.news-row{grid-template-columns:1fr;gap:.3rem}.news-date br{display:none}.by-meta{width:100%}}
 @media (prefers-reduced-motion:reduce){.hot::before{animation:none}html{scroll-behavior:auto}}
+
+/* ===== contact form ===== */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;align-items:start}
+.contact-form{display:grid;gap:1rem}
+.contact-form label{display:grid;gap:.4rem;font:600 .85rem var(--sans);color:var(--text-2)}
+.contact-form input:not([type=hidden]):not(.hp),.contact-form textarea{width:100%;padding:.75rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--bg-soft);color:var(--text);font:400 1rem var(--sans)}
+.contact-form textarea{min-height:9rem;resize:vertical;line-height:1.6}
+.contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.contact-form .btn{justify-self:start}
+.contact-form .btn:disabled{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-status{margin:0;font:500 .92rem var(--sans)}
+.form-status.ok{color:#7ED6A3}.form-status.err{color:#FF8FB1}
+:root[data-theme="light"] .form-status.ok{color:#0B7A55}
+:root[data-theme="light"] .form-status.err{color:#B3003C}
+@media (max-width:62rem){.contact-grid{grid-template-columns:1fr}}
