@@ -211,4 +211,14 @@
     if (e.key === '/' && tag !== 'input' && tag !== 'textarea') { e.preventDefault(); openSearch(); }
     if (e.key === 'Escape' && !dlg.showModal) dlg.removeAttribute('open');
   });
+    /* Open external links in a new tab */
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var href = a.getAttribute('href');
+    if (!/^https?:\/\//i.test(href)) return;      // skips relative links, #anchors, mailto: and tel:
+    var url;
+    try { url = new URL(href, location.href); } catch (e) { return; }
+    if (url.host === location.host) return;        // links to your own site stay in the tab
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  });
 })();
