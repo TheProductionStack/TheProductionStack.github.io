@@ -19,7 +19,7 @@ hero:
 contact:
   form_action: "https://api.web3forms.com/submit"
   hidden_fields:
-    access_key: "YOUR-ACCESS-KEY"
+    access_key: "5dac41cc-62df-4f1a-8370-aabe85341227"
     subject: "New message from The Production Stack"
     from_name: "The Production Stack website"
   honeypot: "botcheck"
